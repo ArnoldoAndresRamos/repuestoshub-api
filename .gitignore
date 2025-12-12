@@ -1,0 +1,13 @@
+# Entorno Virtual
+venv/
+
+# Archivos de base de datos de desarrollo
+db.sqlite3
+
+# Archivos de caché
+__pycache__/
+*.pyc
+
+# Archivos de configuración de IDE (opcional, pero recomendado)
+.idea/
+.vscode/
