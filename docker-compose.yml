@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # 1. Servicio de la aplicación Django/Gunicorn (BACKEND)
+  web:
+    build: .
+    container_name: repuestoshub_backend
+    volumes:
+      - .:/app
+    # IMPORTANTE: Debes recolectar los estáticos dentro del contenedor antes de subirlo,
+    # o ejecutar la recolección en el ENTRYPOINT. Por ahora, solo asegúrate de
+    # que la carpeta /app/staticfiles exista.
+    expose:
+      - 8000 
+    # Si usas variables de entorno (.env), descomenta la línea de abajo:
+    # env_file: .env
+
+  # 2. Servicio del Proxy NGINX
+  nginx:
+    image: nginx:latest
+    container_name: repuestoshub_nginx
+    ports:
+      - "80:80"  # Puerto de acceso público
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - web

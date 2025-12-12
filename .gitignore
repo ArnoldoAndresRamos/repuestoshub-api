@@ -11,3 +11,6 @@ __pycache__/
 # Archivos de configuración de IDE (opcional, pero recomendado)
 .idea/
 .vscode/
+
+# Variables de Entorno (¡CRUCIAL para secretos!)
+.env
